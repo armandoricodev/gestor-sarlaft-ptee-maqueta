@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tareas y vencimientos · Maqueta Gestor SARLAFT &amp; PTEE</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F6F8}
+a{color:#0B2D5C}a:hover{color:#1A3A52}
+.card{background:#fff;border:1px solid #E2E6EB;border-radius:12px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.clear{background:#E3F4EE;color:#0F6B53}.review{background:#FDF0DC;color:#8A4B00}.partial{background:#E7ECF4;color:#33507A}.critical{background:#FBE4E2;color:#A3221A}.neutral{background:#EEF0F3;color:#4A5568}
+.tag{display:inline-flex;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:700;letter-spacing:.04em;background:#0B2D5C;color:#fff}
+.tag.g{background:#F4B400;color:#0B2D5C}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:8px;font:600 14px Inter,sans-serif;text-decoration:none;cursor:pointer;border:1px solid transparent;box-sizing:border-box}
+.btn-p{background:#0B2D5C;color:#fff}.btn-p:hover{background:#1A3A52;color:#fff}
+.btn-g{background:#F4B400;color:#0B2D5C}.btn-g:hover{background:#E0A600;color:#0B2D5C}
+.btn-s{background:#fff;color:#0B2D5C;border-color:#CBD3DC}.btn-s:hover{background:#F5F6F8;color:#0B2D5C}
+.inp{min-height:44px;padding:0 12px;border:1px solid #CBD3DC;border-radius:8px;font:14px Inter,sans-serif;color:#1A202C;background:#fff;box-sizing:border-box}
+.h2{margin:0;font-size:16px;font-weight:600;color:#0B2D5C}
+.chip{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #CBD3DC;background:#fff;color:#4A5568;font:500 13px Inter,sans-serif;cursor:pointer}
+.chip.on{background:#0B2D5C;border-color:#0B2D5C;color:#fff}
+.task{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-top:1px solid #EEF1F4}
+.task input{width:20px;height:20px;margin:2px 0 0;accent-color:#0B2D5C;flex:none}
+.navi{display:flex;align-items:center;gap:12px;min-height:42px;padding:0 12px;border-radius:8px;text-decoration:none;font-size:14px}
+.navi:hover{background:rgba(255,255,255,.08)}
+.grp{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8FA3BC;padding:0 12px 6px}
+</style>
+<style>
+@media (max-width: 760px){
+aside{gap:12px!important;padding:14px 12px!important}
+aside nav{flex-direction:row!important;overflow-x:auto;gap:4px!important;scrollbar-width:none}
+aside nav>div{flex-direction:row!important}
+aside .grp{display:none}
+aside .navi{white-space:nowrap}
+aside>div:last-child{display:none!important}
+select.inp{min-width:0!important;max-width:100%}
+aside{flex:1 1 100%!important;min-width:0;width:100%}
+aside nav{max-width:100%}
+main{flex:1 1 100%!important;width:100%;max-width:100%!important}
+}
+</style>
+</head>
+<body>
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh; font-family: Inter, system-ui, sans-serif; color: #1A202C; background: #F5F6F8">
+
+<aside style="flex: 1 1 240px; max-width: 100%; background: #0B2D5C; padding: 24px 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
+<a href="index.html" style="display: flex; flex-direction: column; gap: 10px; padding: 0 8px; text-decoration: none">
+<svg viewBox="0 0 420 80" width="200" height="38" role="img" aria-label="Ochoa y Pineda Abogados S.A.S."><g transform="translate(0, -10) scale(0.9)"><path d="M30 20 L10 50 L30 80 L50 50 Z" fill="#FFFFFF"></path><path d="M70 20 L90 50 L70 80 L50 50 Z" fill="#FFFFFF" fill-opacity="0.75"></path><path d="M50 15 V85" stroke="#F4B400" stroke-width="4" stroke-linecap="round"></path><circle cx="50" cy="15" r="5" fill="#F4B400"></circle><circle cx="50" cy="85" r="5" fill="#F4B400"></circle></g><text x="100" y="42" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="bold" font-size="34" fill="#FFFFFF">OCHOA <tspan fill="#F4B400">&amp;</tspan> PINEDA</text><rect x="100" y="52" width="280" height="2" fill="#FFFFFF" fill-opacity="0.25"></rect><text x="100" y="68" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" letter-spacing="3.3" fill="#FFFFFF">ABOGADOS S.A.S.</text></svg>
+<span style="align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #0B2D5C; background: #F4B400; padding: 3px 8px; border-radius: 4px">Gestor SARLAFT &amp; PTEE</span>
+</a>
+<nav aria-label="Principal" style="display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span class="grp">Gestión</span>
+
+<a class="navi" href="index.html" style="color: #C5D0DE"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z"></path></svg><span style="flex: 1">Tablero</span></a>
+
+<a class="navi" href="empresas.html" style="color: #C5D0DE"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"></path></svg><span style="flex: 1">Empresas vigiladas</span></a>
+
+<a class="navi" href="screening.html" style="color: #C5D0DE"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-3.5-3.5"></path></svg><span style="flex: 1">Screening</span><span style="background: #F4B400; color: #0B2D5C; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px">2</span></a>
+
+<a class="navi" href="matriz-ebr.html" style="color: #C5D0DE"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"></path></svg><span style="flex: 1">Matriz de riesgo EBR</span></a>
+
+<a class="navi" href="formularios.html" style="color: #C5D0DE"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"></path></svg><span style="flex: 1">Formularios</span></a>
+
+<a class="navi" href="tareas.html" style="background: rgba(255,255,255,.12); color: #FFFFFF; font-weight: 600; box-shadow: inset 3px 0 0 #F4B400"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM16 3v4M8 3v4M3 11h18"></path></svg><span style="flex: 1">Tareas y vencimientos</span></a>
+
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span class="grp">Control</span>
+
+<a class="navi" href="documentos.html" style="color: #C5D0DE"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg><span style="flex: 1">Documentos</span></a>
+
+<a class="navi" href="auditoria.html" style="color: #C5D0DE"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6zM9 12l2 2 4-4"></path></svg><span style="flex: 1">Auditoría</span></a>
+
+<a class="navi" href="reportes.html" style="color: #C5D0DE"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M9 17v-3M12 17v-6M15 17v-2"></path></svg><span style="flex: 1">Reportes PDF</span></a>
+
+<a class="navi" href="usuarios.html" style="color: #C5D0DE"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg><span style="flex: 1">Usuarios y permisos</span></a>
+
+</div>
+</nav>
+<div style="margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 14px 8px 0; border-top: 1px solid rgba(255,255,255,.14)">
+<div style="width: 36px; height: 36px; border-radius: 50%; background: #F4B400; color: #0B2D5C; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">OC</div>
+<div style="display: flex; flex-direction: column; flex: 1"><span style="color: #fff; font-size: 13px; font-weight: 600">Oficial de Cumplimiento</span><span style="color: #A9B8CB; font-size: 12px">Operador</span></div>
+<a href="login.html" style="color: #C5D0DE; font-size: 12px">Salir</a>
+</div>
+</aside>
+
+<main style="flex: 999 1 560px; min-width: 0; padding: 32px clamp(16px, 3vw, 48px) 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px; max-width: 1240px">
+
+<header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; color: #4A5568">Obligaciones SARLAFT y PTEE · <span style="color: #8A6400; font-weight: 600">Datos de ejemplo</span></span>
+<h1 style="margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -0.01em; color: #0B2D5C">Tareas y vencimientos</h1>
+</div>
+<a class="btn btn-g" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Programar obligación</a>
+</header>
+
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<button class="chip on" type="button">Todas · 14</button>
+<button class="chip" type="button">SARLAFT · 9</button>
+<button class="chip" type="button">PTEE · 5</button>
+<span style="width: 1px; height: 24px; background: #E2E6EB; margin: 0 6px"></span>
+<select class="inp" aria-label="Categoría"><option>Todas las categorías</option><option>Reportes UIAF</option><option>Capacitación</option><option>Matriz de riesgo</option><option>Debida diligencia</option><option>Auditoría</option></select>
+<select class="inp" aria-label="Empresa"><option>Todas las empresas</option></select>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+<section class="card" aria-label="Lista de tareas" style="flex: 2 1 520px; min-width: 0; padding: 8px 24px 16px; display: flex; flex-direction: column">
+
+<div style="display: flex; flex-direction: column; padding-top: 14px">
+<h2 style="margin: 0 0 4px; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #A3221A">Vencidas · 1</h2>
+
+<label class="task">
+<input type="checkbox">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<span style="font-size: 15px; font-weight: 500">Actualizar autorizaciones de tratamiento de datos de proveedores</span>
+<span style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; color: #4A5568"><span class="tag ">SARLAFT</span>CDA Prueba S.A.S. · Debida diligencia · Responsable: Oficial de Cumplimiento</span>
+</span>
+<span class="pill critical">Venció hace 2 días</span>
+</label>
+
+</div>
+
+<div style="display: flex; flex-direction: column; padding-top: 14px">
+<h2 style="margin: 0 0 4px; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #8A4B00">Esta semana · 2</h2>
+
+<label class="task">
+<input type="checkbox">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<span style="font-size: 15px; font-weight: 500">Informe del Oficial de Cumplimiento a la junta directiva</span>
+<span style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; color: #4A5568"><span class="tag ">SARLAFT</span>Transportes Ejemplo S.A.S. · Auditoría · Responsable: Laura Ejemplo</span>
+</span>
+<span class="pill review">Jue 3 dic</span>
+</label>
+
+<label class="task">
+<input type="checkbox">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<span style="font-size: 15px; font-weight: 500">Reporte periódico a la UIAF</span>
+<span style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; color: #4A5568"><span class="tag ">SARLAFT</span>Logística Muestra S.A.S. · Reportes UIAF · Responsable: Oficial de Cumplimiento</span>
+</span>
+<span class="pill review">Dom 6 dic</span>
+</label>
+
+</div>
+
+<div style="display: flex; flex-direction: column; padding-top: 14px">
+<h2 style="margin: 0 0 4px; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #33507A">Próximas · 3</h2>
+
+<label class="task">
+<input type="checkbox">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<span style="font-size: 15px; font-weight: 500">Revisión anual del programa de transparencia y ética</span>
+<span style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; color: #4A5568"><span class="tag g">PTEE</span>CDA Prueba S.A.S. · Revisión PTEE · Responsable: Director legal</span>
+</span>
+<span class="pill partial">15 dic</span>
+</label>
+
+<label class="task">
+<input type="checkbox">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<span style="font-size: 15px; font-weight: 500">Capacitación anual del personal en prevención LA/FT</span>
+<span style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; color: #4A5568"><span class="tag g">PTEE</span>Todas las empresas · Capacitación · Responsable: Oficial de Cumplimiento</span>
+</span>
+<span class="pill partial">18 dic</span>
+</label>
+
+<label class="task">
+<input type="checkbox">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<span style="font-size: 15px; font-weight: 500">Revisión de la matriz de riesgo</span>
+<span style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; color: #4A5568"><span class="tag ">SARLAFT</span>Expreso Demo Ltda. · Matriz de riesgo · Responsable: Analista de riesgos</span>
+</span>
+<span class="pill partial">27 dic</span>
+</label>
+
+</div>
+
+</section>
+
+<aside class="card" aria-labelledby="cal" style="flex: 1 1 300px; min-width: 0; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<h2 id="cal" class="h2">Diciembre 2026</h2>
+<div style="display: flex; gap: 4px">
+<button type="button" aria-label="Mes anterior" style="width: 36px; height: 36px; border: 1px solid #CBD3DC; border-radius: 8px; background: #fff; color: #0B2D5C">‹</button>
+<button type="button" aria-label="Mes siguiente" style="width: 36px; height: 36px; border: 1px solid #CBD3DC; border-radius: 8px; background: #fff; color: #0B2D5C">›</button>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center; font-size: 12px; color: #4A5568"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px">
+
+<div style="aspect-ratio: 1; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 13px; ">
+<span></span><span style="width: 5px; height: 5px; border-radius: 50%; background: transparent"></span>
+</div>
+
+<div style="aspect-ratio: 1; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 13px; background: #F5F6F8">
+<span>1</span><span style="width: 5px; height: 5px; border-radius: 50%; background: transparent"></span>
+</div>
+
+<div style="aspect-ratio: 1; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 13px; background: #F5F6F8">
+<span>2</span><span style="width: 5px; height: 5px; border-radius: 50%; background: transparent"></span>
+</div>
+
+<div style="aspect-ratio: 1; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 13px; background: #FFF4D1; font-weight: 600">
+<span>3</span><span style="width: 5px; height: 5px; border-radius: 50%; background: #B42318"></span>
+</div>
+
+<div style="aspect-ratio: 1; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 13px; background: #F5F6F8">
+<span>4</span><span style="width: 5px; height: 5px; border-radius: 50%; background: transparent"></span>
+</div>
+
+<div style="aspect-ratio: 1; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 13px; background: #F5F6F8">
+<span>5</span><span style="width: 5px; height: 5px; border-radius: 50%; background: transparent"></span>
+</div>
+
+<div style="aspect-ratio: 1; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 13px; background: #FFF4D1; font-weight: 600">
+<span>6</span><span style="width: 5px; height: 5px; border-radius: 50%; background: #B42318"></span>
+</div>
+
+<div style="aspect-ratio: 1; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 13px; background: #F5F6F8">
+<span>7</span><span style="width: 5px; height: 5px; border-radius: 50%; background: transparent"></span>
+</div>
+
+<div style="aspect-ratio: 1; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 13px; background: #F5F6F8">
+<span>8</span><span style="width: 5px; height: 5px; border-radius: 50%; background: transparent"></span>
+</div>
+
+<div style="aspect-ratio: 1; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 13px; background: #F5F6F8">
+<span>9</span><span style="width: 5px; height: 5px; border-radius: 50%; background: transparent"></span>
+</div>
+
+<div style="aspect-ratio: 1; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 13px; background: #FFF4D1; font-weight: 600">
+<span>10</span><span style="width: 5px; height: 5px; border-radius: 50%; background: #F4B400"></span>
+</div>
+
+<div style="aspect-ratio: 1; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 13px; background: #F5F6F8">
+<span>11</span><span style="width: 5px; height: 5px; border-radius: 50%; background: transparent"></span>
+</div>
+
+<div style="aspect-ratio: 1; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 13px; background: #F5F6F8">
+<span>12</span><span style="width: 5px; height: 5px; border-radius: 50%; background: transparent"></span>
+</div>
+
+<div style="aspect-ratio: 1; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 13px; background: #F5F6F8">
+<span>13</span><span style="width: 5px; height: 5px; border-radius: 50%; background: transparent"></span>
+</div>
+
+<div style="aspect-ratio: 1; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 13px; background: #F5F6F8">
+<span>14</span><span style="width: 5px; height: 5px; border-radius: 50%; background: transparent"></span>
+</div>
+
+<div style="aspect-ratio: 1; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 13px; background: #FFF4D1; font-weight: 600">
+<span>15</span><span style="width: 5px; height: 5px; border-radius: 50%; background: #F4B400"></span>
+</div>
+
+<div style="aspect-ratio: 1; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 13px; background: #F5F6F8">
+<span>16</span><span style="width: 5px; height: 5px; border-radius: 50%; background: transparent"></span>
+</div>
+
+<div style="aspect-ratio: 1; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 13px; background: #F5F6F8">
+<span>17</span><span style="width: 5px; height: 5px; border-radius: 50%; background: transparent"></span>
+</div>
+
+<div style="aspect-ratio: 1; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 13px; background: #FFF4D1; font-weight: 600">
+<span>18</span><span style="width: 5px; height: 5px; border-radius: 50%; background: #F4B400"></span>
+</div>
+
+<div style="aspect-ratio: 1; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 13px; background: #F5F6F8">
+<span>19</span><span style="width: 5px; height: 5px; border-radius: 50%; background: transparent"></span>
+</div>
+
+<div style="aspect-ratio: 1; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 13px; background: #F5F6F8">
+<span>20</span><span style="width: 5px; height: 5px; border-radius: 50%; background: transparent"></span>
+</div>
+
+<div style="aspect-ratio: 1; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 13px; background: #F5F6F8">
+<span>21</span><span style="width: 5px; height: 5px; border-radius: 50%; background: transparent"></span>
+</div>
+
+<div style="aspect-ratio: 1; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 13px; background: #F5F6F8">
+<span>22</span><span style="width: 5px; height: 5px; border-radius: 50%; background: transparent"></span>
+</div>
+
+<div style="aspect-ratio: 1; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 13px; background: #F5F6F8">
+<span>23</span><span style="width: 5px; height: 5px; border-radius: 50%; background: transparent"></span>
+</div>
+
+<div style="aspect-ratio: 1; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 13px; background: #F5F6F8">
+<span>24</span><span style="width: 5px; height: 5px; border-radius: 50%; background: transparent"></span>
+</div>
+
+<div style="aspect-ratio: 1; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 13px; background: #F5F6F8">
+<span>25</span><span style="width: 5px; height: 5px; border-radius: 50%; background: transparent"></span>
+</div>
+
+<div style="aspect-ratio: 1; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 13px; background: #F5F6F8">
+<span>26</span><span style="width: 5px; height: 5px; border-radius: 50%; background: transparent"></span>
+</div>
+
+<div style="aspect-ratio: 1; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 13px; background: #FFF4D1; font-weight: 600">
+<span>27</span><span style="width: 5px; height: 5px; border-radius: 50%; background: #F4B400"></span>
+</div>
+
+<div style="aspect-ratio: 1; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 13px; background: #F5F6F8">
+<span>28</span><span style="width: 5px; height: 5px; border-radius: 50%; background: transparent"></span>
+</div>
+
+<div style="aspect-ratio: 1; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 13px; background: #F5F6F8">
+<span>29</span><span style="width: 5px; height: 5px; border-radius: 50%; background: transparent"></span>
+</div>
+
+<div style="aspect-ratio: 1; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 13px; background: #F5F6F8">
+<span>30</span><span style="width: 5px; height: 5px; border-radius: 50%; background: transparent"></span>
+</div>
+
+<div style="aspect-ratio: 1; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 13px; background: #F5F6F8">
+<span>31</span><span style="width: 5px; height: 5px; border-radius: 50%; background: transparent"></span>
+</div>
+
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: #4A5568">
+<span style="display: flex; gap: 6px; align-items: center"><span style="width: 8px; height: 8px; border-radius: 50%; background: #B42318"></span>Vence</span>
+<span style="display: flex; gap: 6px; align-items: center"><span style="width: 8px; height: 8px; border-radius: 50%; background: #F4B400"></span>Programada</span>
+</div>
+<div style="border-top: 1px solid #EEF1F4; padding-top: 14px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; font-weight: 600; color: #0B2D5C">Avisos por correo</span>
+<span style="font-size: 13px; color: #4A5568; line-height: 1.5">Se avisa al responsable 15, 5 y 1 día antes de cada vencimiento.</span>
+</div>
+</aside>
+</div>
+</main>
+</div>
+</body>
+</html>

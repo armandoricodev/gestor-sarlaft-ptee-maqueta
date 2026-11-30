@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formulario público de vinculación · Maqueta Gestor SARLAFT &amp; PTEE</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F6F8}
+a{color:#0B2D5C}a:hover{color:#1A3A52}
+.inp{min-height:48px;padding:0 14px;border:1px solid #CBD3DC;border-radius:8px;font:16px Inter,sans-serif;color:#1A202C;background:#fff;box-sizing:border-box;width:100%}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500;color:#1A202C}
+.hint{font-size:12px;font-weight:400;color:#4A5568;line-height:1.4}
+.chk{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.5;padding:12px;border:1px solid #E2E6EB;border-radius:8px;background:#fff}
+.chk input{width:20px;height:20px;margin:1px 0 0;accent-color:#0B2D5C;flex:none}
+.seg{flex:1;min-height:44px;border:0;font:600 14px Inter,sans-serif;cursor:pointer}
+</style>
+<style>
+@media (max-width: 760px){
+aside{gap:12px!important;padding:14px 12px!important}
+aside nav{flex-direction:row!important;overflow-x:auto;gap:4px!important;scrollbar-width:none}
+aside nav>div{flex-direction:row!important}
+aside .grp{display:none}
+aside .navi{white-space:nowrap}
+aside>div:last-child{display:none!important}
+select.inp{min-width:0!important;max-width:100%}
+aside{flex:1 1 100%!important;min-width:0;width:100%}
+aside nav{max-width:100%}
+main{flex:1 1 100%!important;width:100%;max-width:100%!important}
+}
+</style>
+</head>
+<body>
+<div style="display:flex;justify-content:center;padding:24px 0;background:#E9ECF1;min-height:100vh;box-sizing:border-box">
+
+<div style="width: 390px; height: 1900px; box-sizing: border-box; font-family: Inter, system-ui, sans-serif; color: #1A202C; background: #F5F6F8; display: flex; flex-direction: column">
+
+<header style="background: #0B2D5C; padding: 20px 20px 24px; display: flex; flex-direction: column; gap: 16px">
+<svg viewBox="0 0 420 80" width="190" height="36" role="img" aria-label="Ochoa y Pineda Abogados S.A.S."><g transform="translate(0, -10) scale(0.9)"><path d="M30 20 L10 50 L30 80 L50 50 Z" fill="#FFFFFF"></path><path d="M70 20 L90 50 L70 80 L50 50 Z" fill="#FFFFFF" fill-opacity="0.75"></path><path d="M50 15 V85" stroke="#F4B400" stroke-width="4" stroke-linecap="round"></path><circle cx="50" cy="15" r="5" fill="#F4B400"></circle><circle cx="50" cy="85" r="5" fill="#F4B400"></circle></g><text x="100" y="42" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="bold" font-size="34" fill="#FFFFFF">OCHOA <tspan fill="#F4B400">&amp;</tspan> PINEDA</text><rect x="100" y="52" width="280" height="2" fill="#FFFFFF" fill-opacity="0.25"></rect><text x="100" y="68" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" letter-spacing="3.3" fill="#FFFFFF">ABOGADOS S.A.S.</text></svg>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-size: 22px; line-height: 1.25; font-weight: 700; color: #fff">Formulario de vinculación</h1>
+<span style="font-size: 14px; color: #C5D0DE">Para vincularse con <strong style="color: #F4B400">Transportes Ejemplo S.A.S.</strong></span>
+</div>
+<ol aria-label="Pasos" style="list-style: none; margin: 0; padding: 0; display: flex; gap: 6px">
+<li style="flex: 1; display: flex; flex-direction: column; gap: 6px"><span style="height: 4px; border-radius: 2px; background: #F4B400"></span><span style="font-size: 12px; color: #fff; font-weight: 600">1. Datos</span></li>
+<li style="flex: 1; display: flex; flex-direction: column; gap: 6px"><span style="height: 4px; border-radius: 2px; background: #F4B400"></span><span style="font-size: 12px; color: #fff; font-weight: 600">2. Declaraciones</span></li>
+<li style="flex: 1; display: flex; flex-direction: column; gap: 6px"><span style="height: 4px; border-radius: 2px; background: rgba(255,255,255,.25)"></span><span style="font-size: 12px; color: #A9B8CB">3. Soportes</span></li>
+</ol>
+</header>
+
+<form style="padding: 20px; display: flex; flex-direction: column; gap: 22px">
+
+<section style="display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 17px; font-weight: 700; color: #0B2D5C">Sus datos</h2>
+<div role="group" aria-label="Tipo de persona" style="display: flex; border: 1px solid #CBD3DC; border-radius: 8px; overflow: hidden">
+<button class="seg" type="button" style="background: #0B2D5C; color: #fff">Persona natural</button>
+<button class="seg" type="button" style="background: #fff; color: #0B2D5C">Persona jurídica</button>
+</div>
+<label class="fld">Nombre completo<input class="inp" value="Andrés Ejemplo Mora" autocomplete="name"></label>
+<div style="display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 10px">
+<label class="fld">Tipo<select class="inp"><option>CC</option><option>CE</option><option>PPT</option><option>Pasaporte</option></select></label>
+<label class="fld">Número<input class="inp" value="1000000020" inputmode="numeric"></label>
+</div>
+<label class="fld">Fecha de expedición<input class="inp" value="22/08/2012" placeholder="DD/MM/AAAA"><span class="hint">Tal como aparece en su documento.</span></label>
+<label class="fld">Correo electrónico<input class="inp" type="email" value="andres@correo.co" autocomplete="email"></label>
+<label class="fld">Celular<input class="inp" type="tel" value="300 000 0000" autocomplete="tel"></label>
+<label class="fld">Actividad económica (CIIU)<input class="inp" value="4923 · Transporte de carga por carretera"><a href="#" class="hint" style="color: #0B2D5C; font-weight: 500">¿No lo conoce? Consúltelo en la Cámara de Comercio</a></label>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 17px; font-weight: 700; color: #0B2D5C">Declaraciones</h2>
+<label class="chk"><input type="checkbox"><span><strong>Soy persona expuesta políticamente (PEP)</strong><br><span class="hint">Marque solo si ocupa o ocupó un cargo público de alto nivel, o es familiar o socio cercano de quien lo ocupa.</span></span></label>
+<label class="chk"><input type="checkbox" checked><span>Declaro que mis recursos provienen de actividades lícitas y no de lavado de activos, financiación del terrorismo ni otras actividades ilegales.</span></label>
+<label class="chk"><input type="checkbox" checked><span>Declaro que no figuro en listas restrictivas nacionales ni internacionales.</span></label>
+<label class="chk" style="border-color: #0B2D5C; background: #F5F8FC"><input type="checkbox" checked><span><strong>Autorizo el tratamiento de mis datos personales</strong> para fines de debida diligencia y la consulta en listas y fuentes oficiales. <a href="#">Leer política de datos</a></span></label>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 17px; font-weight: 700; color: #0B2D5C">Soportes</h2>
+<label style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 22px 16px; border: 1.5px dashed #8FA3BC; border-radius: 10px; background: #fff; text-align: center; cursor: pointer">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0B2D5C" stroke-width="2" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"></path></svg>
+<span style="font-size: 14px; font-weight: 600; color: #0B2D5C">Adjuntar copia del documento</span>
+<span class="hint">PDF, JPG o PNG · máximo 10 MB</span>
+<input type="file" style="position: absolute; left: -9999px">
+</label>
+<div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; background: #E3F4EE; font-size: 13px; color: #0B4A3A"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>cedula.pdf · 420 KB</div>
+</section>
+
+<button type="button" style="min-height: 52px; border: 0; border-radius: 10px; background: #F4B400; color: #0B2D5C; font: 700 16px Inter, sans-serif; cursor: pointer">Enviar formulario</button>
+
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 12px; background: #fff; border: 1px solid #E2E6EB">
+<span style="font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #8A6400">Después de enviar</span>
+<div style="display: flex; gap: 12px; align-items: center">
+<div style="width: 40px; height: 40px; border-radius: 50%; background: #E3F4EE; display: flex; align-items: center; justify-content: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F6B53" stroke-width="2.6" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></div>
+<div style="display: flex; flex-direction: column"><strong style="font-size: 15px">Formulario recibido</strong><span style="font-size: 13px; color: #4A5568">Radicado RAD-2026-0412 · 30/11/2026 09:40</span></div>
+</div>
+<span style="font-size: 13px; color: #4A5568; line-height: 1.5">La empresa revisará su información y se comunicará con usted. Guarde su número de radicado.</span>
+</div>
+
+<span style="font-size: 12px; color: #4A5568; text-align: center; line-height: 1.5">Ochoa &amp; Pineda Abogados S.A.S. · Conexión cifrada</span>
+</form>
+</div>
+</div>
+</body>
+</html>
